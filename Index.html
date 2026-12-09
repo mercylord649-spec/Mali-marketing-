@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MALI BUSINESS X1 AI - Gestion d'entreprise">
+<title>MALI BUSINESS X1 AI</title>
+<style>
+:root{--navy:#101d35;--navy2:#192b49;--green:#159b78;--green2:#dff7ef;--bg:#f3f6fa;--ink:#182338;--muted:#738097;--line:#e5eaf1;--white:#fff;--red:#d94e5b;--amber:#d99a28;--shadow:0 8px 28px rgba(19,39,69,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 24px;border-bottom:1px solid #2b3b55}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#24b58d,#087b65);display:grid;place-items:center;font-weight:bold;font-size:18px}
+.brand strong{display:block;font-size:14px;letter-spacing:.5px}.brand small{color:#9eafc7;font-size:10px}
+.nav-label{color:#8293ad;font-size:10px;font-weight:bold;letter-spacing:1.2px;margin:23px 10px 8px}
+.nav-btn{width:100%;border:0;background:transparent;color:#c3cee0;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;display:flex;gap:12px;align-items:center}
+.nav-btn:hover,.nav-btn.active{background:#243955;color:#fff}.nav-btn.active{box-shadow:inset 3px 0 #35c49b}.nav-icon{width:18px;text-align:center;font-size:16px}
+.sidebar-foot{margin-top:30px;padding:14px 10px;border-top:1px solid #2b3b55;color:#9eafc7;font-size:11px}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.breadcrumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:14px}.avatar{width:35px;height:35px;border-radius:50%;background:#e4f5ef;color:#087b65;display:grid;place-items:center;font-weight:bold}
+.content{padding:28px 30px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+h1{font-size:25px;margin:0 0 5px;letter-spacing:-.5px}.sub{color:var(--muted);margin:0}.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:bold}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#0c8667}.btn-light{background:#edf2f7;color:#34435b}.btn-danger{background:#fff0f0;color:var(--red)}.btn-small{padding:7px 10px;font-size:12px}
+.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:35px;height:35px;border-radius:10px;background:#e8f7f1;display:grid;place-items:center;font-size:17px}.stat-value{font-size:24px;font-weight:bold;margin:10px 0 3px;letter-spacing:-.5px}.stat-note{font-size:11px;color:var(--muted)}
+.two-col{grid-template-columns:1.6fr 1fr}.card-title{font-size:15px;font-weight:bold;margin:0 0 4px}.card-sub{font-size:11px;color:var(--muted);margin:0 0 18px}
+.chart{height:190px;display:flex;align-items:end;gap:13px;padding:12px 5px 0;border-bottom:1px solid var(--line)}
+.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.bar{width:min(28px,70%);background:linear-gradient(180deg,#32c49a,#128365);border-radius:6px 6px 2px 2px;min-height:4px}.bar-label{font-size:10px;color:var(--muted)}
+.activity{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f6}.activity:last-child{border:0}.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.activity-text{flex:1}.activity-text strong{display:block;font-size:12px}.activity-text small{color:var(--muted);font-size:10px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}.toolbar{padding:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.search{border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:220px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#58b99d;box-shadow:0 0 0 3px rgba(21,155,120,.1)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid #edf0f4;font-size:12px}th{background:#fafbfd;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#e7f7f0;color:#128060;font-size:10px;font-weight:bold}.pill.low{background:#fff5df;color:#a36c0a}.pill.out{background:#fff0f0;color:#c4424d}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:bold;color:#56647a}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;outline:none}.field textarea{min-height:90px;resize:vertical}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,20,36,.55);display:none;align-items:center;justify-content:center;padding:15px;z-index:30}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:15px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #07132755}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:18px}.close{border:0;background:#f1f3f6;border-radius:50%;width:30px;height:30px}
+.ai-layout{display:grid;grid-template-columns:1fr 290px;gap:17px}.ai-chat{min-height:430px;display:flex;flex-direction:column}.chat-messages{flex:1;overflow:auto;max-height:440px;padding:5px 0}.bubble{padding:12px 14px;border-radius:12px;margin:8px 0;max-width:85%;font-size:13px;white-space:pre-wrap}.bubble.bot{background:#eff7f4;border:1px solid #d9eee6}.bubble.user{background:#eaf0fb;margin-left:auto}.chat-input{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}.chat-input input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:11px}.suggestion{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;margin:8px 0;color:#34435b;font-size:12px}.suggestion:hover{border-color:var(--green)}
+.empty{padding:35px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.notice{background:#fff8e9;border:1px solid #f4e2b8;color:#78540c;padding:12px 14px;border-radius:9px;font-size:12px;margin-bottom:16px}
+.settings-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}.setting{padding:16px;border:1px solid var(--line);border-radius:10px}.setting strong{display:block;margin-bottom:5px}.setting p{font-size:12px;color:var(--muted);margin:0}
+.mobile-menu{display:none;background:transparent;border:0;font-size:21px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.ai-layout{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.topbar{padding:0 15px}.mobile-menu{display:block}.content{padding:20px 14px}.page-head{flex-direction:column}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:20px}.settings-list{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">MB</div><div><strong>MALI BUSINESS X1</strong><small>AI • BUSINESS MANAGEMENT</small></div></div>
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Tableau de bord</button>
+  <button class="nav-btn" data-page="clients"><span class="nav-icon">♙</span>Clients</button>
+  <button class="nav-btn" data-page="products"><span class="nav-icon">▣</span>Produits & stocks</button>
+  <button class="nav-btn" data-page="sales"><span class="nav-icon">⇧</span>Ventes</button>
+  <button class="nav-btn" data-page="expenses"><span class="nav-icon">↘</span>Dépenses</button>
+  <div class="nav-label">INTELLIGENCE & PILOTAGE</div>
+  <button class="nav-btn" data-page="ai"><span class="nav-icon">✧</span>MALI AI</button>
+  <button class="nav-btn" data-page="reports"><span class="nav-icon">▤</span>Rapports</button>
+  <div class="nav-label">ADMINISTRATION</div>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Paramètres</button>
+  <div class="sidebar-foot">Version de démonstration locale<br>Vos données restent sur cet appareil.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu">☰</button><span class="breadcrumb" id="breadcrumb">Espace de travail / Tableau de bord</span></div><div class="top-actions"><span class="muted" id="today"></span><div class="avatar">MB</div></div></header>
+<div class="content" id="content"></div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Ajouter</h2><button class="close" id="modalClose">×</button></div><div id="modalBody"></div></div></div>
+<script>
+"use strict";
+const STORE_KEY = "mali_business_x1_data_v1";
+const initialData = {
+ clients:[
+  {id:1,name:"Entreprise Sutura",phone:"+223 70 00 00 01",email:"contact@sutura.example",city:"Bamako"},
+  {id:2,name:"Amadou Diallo",phone:"+223 76 00 00 02",email:"amadou@example.com",city:"Koulikoro"},
+  {id:3,name:"Awa Traoré",phone:"+223 65 00 00 03",email:"awa@example.com",city:"Ségou"}
+ ],
+ products:[
+  {id:1,name:"Ordinateur portable",sku:"INFO-001",category:"Informatique",price:350000,cost:280000,stock:8,minimum:3},
+  {id:2,name:"Imprimante",sku:"BUREAU-002",category:"Bureautique",price:125000,cost:95000,stock:2,minimum:4},
+  {id:3,name:"Papier A4 (ramette)",sku:"PAP-003",category:"Fournitures",price:3500,cost:2500,stock:45,minimum:10},
+  {id:4,name:"Clé USB 32 Go",sku:"INFO-004",category:"Informatique",price:5000,cost:3000,stock:0,minimum:5}
+ ],
+ sales:[
+  {id:1,client:"Entreprise Sutura",product:"Ordinateur portable",quantity:2,total:700000,date:new Date().toISOString().slice(0,10),payment:"Espèces"},
+  {id:2,client:"Amadou Diallo",product:"Papier A4 (ramette)",quantity:10,total:35000,date:new Date().toISOString().slice(0,10),payment:"Orange Money"}
+ ],
+ expenses:[
+  {id:1,label:"Électricité",category:"Charges",amount:45000,date:new Date().toISOString().slice(0,10)},
+  {id:2,label:"Transport",category:"Déplacement",amount:25000,date:new Date().toISOString().slice(0,10)}
+ ],
+ settings:{company:"Mon entreprise",currency:"FCFA"}
+};
+let data = loadData();
+let currentPage = "dashboard";
+function loadData(){
+ try{const saved=localStorage.getItem(STORE_KEY);return saved?JSON.parse(saved):structuredCloneSafe(initialData)}
+ catch(e){return structuredCloneSafe(initialData)}
+}
+function structuredCloneSafe(x){return JSON.parse(JSON.stringify(x))}
+function saveData(){localStorage.setItem(STORE_KEY,JSON.stringify(data))}
+function money(n){return new Intl.NumberFormat("fr-FR").format(Number(n)||0)+" "+data.settings.currency}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function sum(arr,key){return arr.reduce((a,x)=>a+(Number(x[key])||0),0)}
+function pageTitle(p){return ({dashboard:"Tableau de bord",clients:"Clients",products:"Produits & stocks",sales:"Ventes",expenses:"Dépenses",ai:"MALI AI",reports:"Rapports",settings:"Paramètres"})[p]||"MALI BUSINESS X1"}
+function navigate(page){
+ currentPage=page;
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById("breadcrumb").textContent="Espace de travail / "+pageTitle(page);
+ document.getElementById("sidebar").classList.remove("open");
+ render();
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("today").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+function render(){const root=document.getElementById("content");root.innerHTML=views[currentPage]();wirePage()}
+function pageHead(title,sub,action=""){return `<div class="page-head"><div><h1>${title}</h1><p class="sub">${sub}</p></div>${action}</div>`}
+function stat(label,value,icon,note){return `<div class="card"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div>`}
+function emptyRow(cols,msg){return `<tr><td colspan="${cols}"><div class="empty"><b>${msg}</b>Aucune donnée correspondante pour le moment.</div></td></tr>`}
+const views={
+ dashboard(){
+  const revenue=sum(data.sales,"total"),expenses=sum(data.expenses,"amount"),profit=revenue-expenses,low=data.products.filter(p=>p.stock<=p.minimum).length;
+  const bars=[28,48,38,66,52,82,61];
+  return pageHead("Bonjour, Directeur 👋","Voici un aperçu de l'activité de votre entreprise.",`<button class="btn btn-primary" data-action="quick-sale">＋ Nouvelle vente</button>`)
+  +`<div class="grid stats">${stat("Chiffre d'affaires",money(revenue),"↗","Total des ventes enregistrées")}${stat("Dépenses",money(expenses),"↘","Dépenses saisies")}${stat("Résultat simplifié",money(profit),"◈","Ventes moins dépenses")}${stat("Alertes de stock",low,"⚑","Produits à réapprovisionner")}</div>
+  <div class="grid two-col"><div class="card"><h3 class="card-title">Activité commerciale</h3><p class="card-sub">Illustration des ventes sur les 7 derniers jours</p><div class="chart">${bars.map((v,i)=>`<div class="bar-wrap"><div class="bar" style="height:${v}%"></div><span class="bar-label">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"][i]}</span></div>`).join("")}</div><p class="card-sub" style="margin:12px 0 0">Graphique illustratif : il sera relié aux dates des ventes dans une prochaine évolution.</p></div>
+  <div class="card"><h3 class="card-title">Activité récente</h3><p class="card-sub">Dernières opérations enregistrées</p>${data.sales.slice(-3).reverse().map(s=>`<div class="activity"><span class="activity-dot"></span><div class="activity-text"><strong>Vente • ${esc(s.client)}</strong><small>${esc(s.product)} · ${esc(s.date)}</small></div><b>${money(s.total)}</b></div>`).join("")||'<div class="empty">Aucune vente enregistrée.</div>'}</div></div>
+  <div class="grid two-col" style="margin-top:17px"><div class="card"><h3 class="card-title">Stock à surveiller</h3><p class="card-sub">Produits sous le seuil minimum</p>${data.products.filter(p=>p.stock<=p.minimum).map(p=>`<div class="activity"><span class="activity-dot" style="background:${p.stock===0?'#d94e5b':'#d99a28'}"></span><div class="activity-text"><strong>${esc(p.name)}</strong><small>${esc(p.sku)}</small></div><span class="pill ${p.stock===0?'out':'low'}">${p.stock} restant(s)</span></div>`).join("")||'<div class="empty">Tous les stocks sont suffisants.</div>'}</div>
+  <div class="card"><h3 class="card-title">Accès rapide</h3><p class="card-sub">Les outils les plus utilisés</p><div class="grid" style="grid-template-columns:1fr 1fr"><button class="btn btn-light" data-go="clients">＋ Ajouter client</button><button class="btn btn-light" data-go="products">＋ Ajouter produit</button><button class="btn btn-light" data-go="sales">＋ Enregistrer vente</button><button class="btn btn-light" data-go="ai">✧ Demander à MALI AI</button></div></div></div>`;
+ },
+ clients(){
+  return pageHead("Gestion des clients","Centralisez les informations et les contacts de vos clients.",`<button class="btn btn-primary" data-action="add-client">＋ Ajouter un client</button>`)
+  +`<div class="panel"><div class="toolbar"><input class="search" id="tableSearch" placeholder="Rechercher un client..."><span class="muted">${data.clients.length} client(s)</span></div><table><thead><tr><th>Nom / Organisation</th><th>Téléphone</th><th>E-mail</th><th>Ville</th><th>Action</th></tr></thead><tbody>${data.clients.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${esc(c.city)}</td><td><button class="btn btn-danger btn-small" data-delete="client" data-id="${c.id}">Supprimer</button></td></tr>`).join("")||emptyRow(5,"Aucun client")}</tbody></table></div>`;
+ },
+ products(){
+  return pageHead("Produits & stocks","Gérez votre catalogue, vos prix et les quantités disponibles.",`<button class="btn btn-primary" data-action="add-product">＋ Ajouter un produit</button>`)
+  +`<div class="panel"><div class="toolbar"><input class="search" id="tableSearch" placeholder="Rechercher un produit..."><span class="muted">${data.products.length} produit(s)</span></div><table><thead><tr><th>Produit</th><th>Référence</th><th>Catégorie</th><th>Prix de vente</th><th>Stock</th><th>État</th><th>Action</th></tr></thead><tbody>${data.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.sku)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="pill ${p.stock===0?'out':p.stock<=p.minimum?'low':''}">${p.stock===0?'Rupture':p.stock<=p.minimum?'Faible':'Disponible'}</span></td><td><button class="btn btn-light btn-small" data-restock="${p.id}">＋ Stock</button> <button class="btn btn-danger btn-small" data-delete="product" data-id="${p.id}">×</button></td></tr>`).join("")||emptyRow(7,"Aucun produit")}</tbody></table></div>`;
+ },
+ sales(){
+  return pageHead("Ventes & commandes","Enregistrez les ventes et gardez une trace des paiements.",`<button class="btn btn-primary" data-action="add-sale">＋ Enregistrer une vente</button>`)
+  +`<div class="panel"><div class="toolbar"><input class="search" id="tableSearch" placeholder="Rechercher une vente..."><b>${money(sum(data.sales,"total"))} au total</b></div><table><thead><tr><th>Date</th><th>Client</th><th>Produit</th><th>Quantité</th><th>Paiement</th><th>Total</th></tr></thead><tbody>${data.sales.slice().reverse().map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.client)}</td><td>${esc(s.product)}</td><td>${s.quantity}</td><td>${esc(s.payment)}</td><td><b>${money(s.total)}</b></td></tr>`).join("")||emptyRow(6,"Aucune vente")}</tbody></table></div>`;
+ },
+ expenses(){
+  return pageHead("Dépenses","Suivez les charges et les sorties d'argent de votre entreprise.",`<button class="btn btn-primary" data-action="add-expense">＋ Ajouter une dépense</button>`)
+  +`<div class="grid stats">${stat("Total des dépenses",money(sum(data.expenses,"amount")),"↘","Toutes les dépenses saisies")}${stat("Nombre d'opérations",data.expenses.length,"▤","Dépenses enregistrées")}</div><div class="panel"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th><th>Action</th></tr></thead><tbody>${data.expenses.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td><b>${esc(e.label)}</b></td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td><button class="btn btn-danger btn-small" data-delete="expense" data-id="${e.id}">Supprimer</button></td></tr>`).join("")||emptyRow(5,"Aucune dépense")}</tbody></table></div>`;
+ },
+ ai(){
+  return pageHead("MALI AI","Votre assistant d'analyse pour comprendre les données de votre entreprise.")
+  +`<div class="notice"><b>À savoir :</b> cette version utilise un assistant local basé sur les données saisies. Elle n'est pas encore connectée à un grand modèle d'IA en ligne.</div><div class="ai-layout"><div class="card ai-chat"><div class="chat-messages" id="chatMessages"><div class="bubble bot">Bonjour ! Je suis MALI AI. Je peux résumer les ventes, les dépenses, les stocks et les clients enregistrés dans cette application. Que souhaitez-vous savoir ?</div></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ex. : Quel est mon chiffre d'affaires ?" autocomplete="off"><button class="btn btn-primary">Envoyer</button></form></div><div class="card"><h3 class="card-title">Questions suggérées</h3><p class="card-sub">Cliquez pour lancer une analyse</p><button class="suggestion" data-question="Fais le bilan de mon entreprise">✧ Fais le bilan de mon entreprise</button><button class="suggestion" data-question="Quels produits sont en rupture ou en stock faible ?">▣ Quels produits dois-je commander ?</button><button class="suggestion" data-question="Combien ai-je dépensé ?">↘ Combien ai-je dépensé ?</button><button class="suggestion" data-question="Quels sont mes clients ?">♙ Résume mes clients</button><button class="suggestion" data-question="Comment améliorer la gestion ?">✧ Conseils de gestion</button></div></div>`;
+ },
+ reports(){
+  const rev=sum(data.sales,"total"),exp=sum(data.expenses,"amount");
+  return pageHead("Rapports & analyses","Consultez les principaux indicateurs de votre activité.",`<button class="btn btn-light" data-action="export">⇩ Exporter les données</button>`)
+  +`<div class="grid stats">${stat("Ventes enregistrées",data.sales.length,"↗","Nombre d'opérations")}${stat("Chiffre d'affaires",money(rev),"◈","Total des ventes")}${stat("Dépenses",money(exp),"↘","Total des dépenses")}${stat("Solde simplifié",money(rev-exp),"＝","Ventes - dépenses")}</div><div class="card"><h3 class="card-title">Résumé de gestion</h3><p class="sub">Ce rapport est calculé à partir des informations actuellement enregistrées.</p><div class="activity"><div class="activity-text"><strong>Clients</strong><small>Nombre de clients enregistrés</small></div><b>${data.clients.length}</b></div><div class="activity"><div class="activity-text"><strong>Produits</strong><small>Références dans le catalogue</small></div><b>${data.products.length}</b></div><div class="activity"><div class="activity-text"><strong>Unités en stock</strong><small>Somme des quantités disponibles</small></div><b>${sum(data.products,"stock")}</b></div><div class="activity"><div class="activity-text"><strong>Stock faible ou épuisé</strong><small>À examiner</small></div><b>${data.products.filter(p=>p.stock<=p.minimum).length}</b></div></div>`;
+ },
+ settings(){
+  return pageHead("Paramètres","Personnalisez les informations générales de votre espace.")
+  +`<div class="card"><h3 class="card-title">Informations de l'entreprise</h3><p class="card-sub">Ces paramètres sont enregistrés sur cet appareil.</p><form id="settingsForm" class="form-grid"><div class="field"><label>Nom de l'entreprise</label><input name="company" value="${esc(data.settings.company)}" required></div><div class="field"><label>Devise</label><select name="currency"><option ${data.settings.currency==="FCFA"?"selected":""}>FCFA</option><option ${data.settings.currency==="EUR"?"selected":""}>EUR</option><option ${data.settings.currency==="USD"?"selected":""}>USD</option></select></div><div class="field full"><button class="btn btn-primary">Enregistrer les paramètres</button></div></form></div><div class="settings-list" style="margin-top:16px"><div class="setting"><strong>Stockage local</strong><p>Les données sont conservées dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre plusieurs téléphones ou ordinateurs.</p></div><div class="setting"><strong>Sécurité</strong><p>Cette version n'a pas encore de comptes utilisateurs, de connexion sécurisée ni de sauvegarde sur serveur.</p></div><div class="setting"><strong>Transactions</strong><p>L'application enregistre les modes de paiement déclarés. Elle n'envoie pas d'argent et ne se connecte pas aux comptes Orange Money ou bancaires.</p></div><div class="setting"><strong>Sauvegarde</strong><p>Exportez régulièrement vos données depuis la page Rapports pour garder une copie.</p></div></div>`;
+ }
+};
+function wirePage(){
+ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
+ document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>action(b.dataset.action)));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>removeItem(b.dataset.delete,Number(b.dataset.id))));
+ document.querySelectorAll("[data-restock]").forEach(b=>b.addEventListener("click",()=>restock(Number(b.dataset.restock))));
+ const search=document.getElementById("tableSearch");
+ if(search)search.addEventListener("input",()=>{const q=search.value.toLowerCase();document.querySelectorAll("tbody tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none")});
+ const chat=document.getElementById("chatForm");
+ if(chat)chat.addEventListener("submit",e=>{e.preventDefault();sendAI(document.getElementById("chatInput").value)});
+ document.querySelectorAll("[data-question]").forEach(b=>b.addEventListener("click",()=>sendAI(b.dataset.question)));
+ const sf=document.getElementById("settingsForm");
+ if(sf)sf.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(sf);data.settings.company=fd.get("company");data.settings.currency=fd.get("currency");saveData();render();alert("Paramètres enregistrés.")});
+}
+function action(type){
+ if(type==="export"){exportData();return}
+ if(type==="quick-sale"||type==="add-sale"){saleModal();return}
+ const configs={
+  "add-client":{title:"Ajouter un client",fields:[["name","Nom du client","text",true],["phone","Téléphone","text",false],["email","E-mail","email",false],["city","Ville","text",false]],save:v=>data.clients.push({id:Date.now(),...v})},
+  "add-product":{title:"Ajouter un produit",fields:[["name","Nom du produit","text",true],["sku","Référence","text",true],["category","Catégorie","text",false],["price","Prix de vente","number",true],["cost","Prix d'achat","number",false],["stock","Stock initial","number",true],["minimum","Seuil minimum","number",false]],save:v=>data.products.push({id:Date.now(),...v,price:+v.price,cost:+v.cost,stock:+v.stock,minimum:+v.minimum})},
+  "add-expense":{title:"Ajouter une dépense",fields:[["label","Libellé","text",true],["category","Catégorie","text",true],["amount","Montant","number",true],["date","Date","date",true]] ,save:v=>data.expenses.push({id:Date.now(),...v,amount:+v.amount})}
+ };
+ const c=configs[type];if(!c)return;
+ showModal(c.title,`<form id="dataForm" class="form-grid">${c.fields.map(f=>`<div class="field"><label>${f[1]}</label><input name="${f[0]}" type="${f[2]}" ${f[3]?"required":""} ${f[0]==="date"?`value="${new Date().toISOString().slice(0,10)}"`:""}></div>`).join("")}<div class="field full"><button class="btn btn-primary">Enregistrer</button></div></form>`);
+ document.getElementById("dataForm").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target),v={};c.fields.forEach(f=>v[f[0]]=fd.get(f[0]));c.save(v);saveData();closeModal();render()});
+}
+function saleModal(){
+ if(!data.products.length){alert("Ajoutez d'abord un produit.");return}
+ const clients=data.clients.map(c=>`<option>${esc(c.name)}</option>`).join("");
+ const products=data.products.map(p=>`<option value="${p.id}" ${p.stock<=0?"disabled":""}>${esc(p.name)} — ${money(p.price)} (stock ${p.stock})</option>`).join("");
+ showModal("Enregistrer une vente",`<form id="saleForm" class="form-grid"><div class="field full"><label>Client</label><select name="client">${clients}<option>Client de passage</option></select></div><div class="field full"><label>Produit</label><select name="product" id="saleProduct" required>${products}</select></div><div class="field"><label>Quantité</label><input name="quantity" id="saleQuantity" type="number" min="1" value="1" required></div><div class="field"><label>Mode de paiement</label><select name="payment"><option>Espèces</option><option>Orange Money</option><option>Virement bancaire</option><option>Autre</option></select></div><div class="field full"><div id="saleTotal" class="notice">Total : —</div></div><div class="field full"><button class="btn btn-primary">Confirmer la vente</button></div></form>`);
+ const form=document.getElementById("saleForm"),prod=document.getElementById("saleProduct"),qty=document.getElementById("saleQuantity");
+ function calc(){const p=data.products.find(x=>x.id===Number(prod.value));document.getElementById("saleTotal").textContent="Total : "+(p?money(p.price*Math.max(0,Number(qty.value))):"—")}
+ prod.addEventListener("change",calc);qty.addEventListener("input",calc);calc();
+ form.addEventListener("submit",e=>{e.preventDefault();const p=data.products.find(x=>x.id===Number(prod.value)),n=Number(qty.value);if(!p||n<1||p.stock<n){alert("Stock insuffisant ou produit indisponible.");return}p.stock-=n;data.sales.push({id:Date.now(),client:form.client.value,product:p.name,quantity:n,total:p.price*n,date:new Date().toISOString().slice(0,10),payment:form.payment.value});saveData();closeModal();render()});
+}
+function restock(id){const p=data.products.find(x=>x.id===id);if(!p)return;const amount=prompt("Combien d'unités ajouter au stock de "+p.name+" ?","10");if(amount===null)return;const n=Number(amount);if(!Number.isInteger(n)||n<1){alert("Entrez un nombre entier positif.");return}p.stock+=n;saveData();render()}
+function removeItem(type,id){if(!confirm("Voulez-vous vraiment supprimer cet élément ?"))return;const key=type==="client"?"clients":type==="product"?"products":"expenses";data[key]=data[key].filter(x=>x.id!==id);saveData();render()}
+function showModal(title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modalBackdrop").classList.add("show")}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("show")}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
+function sendAI(question){
+ const input=document.getElementById("chatInput"),box=document.getElementById("chatMessages");const q=(question||"").trim();if(!q)return;
+ box.insertAdjacentHTML("beforeend",`<div class="bubble user">${esc(q)}</div>`);if(input)input.value="";
+ const answer=answerAI(q);box.insertAdjacentHTML("beforeend",`<div class="bubble bot">${esc(answer)}</div>`);box.scrollTop=box.scrollHeight;
+}
+function answerAI(q){
+ const s=q.toLowerCase(),rev=sum(data.sales,"total"),exp=sum(data.expenses,"amount"),profit=rev-exp,low=data.products.filter(p=>p.stock<=p.minimum);
+ if(/bilan|résumé|resume|situation/.test(s))return `BILAN SIMPLIFIÉ\n\n• Clients : ${data.clients.length}\n• Produits : ${data.products.length}\n• Ventes : ${data.sales.length}\n• Chiffre d'affaires enregistré : ${money(rev)}\n• Dépenses enregistrées : ${money(exp)}\n• Différence ventes - dépenses : ${money(profit)}\n\nAttention : ce résultat n'est pas un bénéfice comptable complet. Il ne tient pas encore compte du coût des marchandises vendues, des impôts, salaires et autres charges non saisies.`;
+ if(/stock|commander|rupture|épuis/.test(s))return low.length?`PRODUITS À SURVEILLER\n\n${low.map(p=>`• ${p.name} : ${p.stock} en stock (seuil : ${p.minimum})`).join("\n")}\n\nVérifiez les quantités avant de passer une commande.`:"Aucun produit n'est actuellement sous son seuil minimum selon les données enregistrées.";
+ if(/dépense|depense|charge/.test(s))return `DÉPENSES ENREGISTRÉES\n\nTotal : ${money(exp)}\nNombre d'opérations : ${data.expenses.length}\n\nPensez à saisir toutes les dépenses pour obtenir un rapport plus fiable.`;
+ if(/client/.test(s))return `CLIENTS ENREGISTRÉS (${data.clients.length})\n\n${data.clients.map(c=>`• ${c.name} — ${c.city||"Ville non précisée"}`).join("\n")||"Aucun client enregistré."}`;
+ if(/vente|chiffre|revenu|affaire/.test(s))return `VENTES ENREGISTRÉES\n\nChiffre d'affaires : ${money(rev)}\nNombre de ventes : ${data.sales.length}\n\nCe total correspond uniquement aux ventes saisies dans l'application.`;
+ if(/conseil|améliorer|ameliorer|gestion/.test(s))return `QUELQUES CONSEILS DE GESTION\n\n1. Enregistrez chaque vente et chaque dépense.\n2. Vérifiez régulièrement les produits sous le seuil minimum.\n3. Comparez les ventes par période.\n4. Gardez les coordonnées des clients à jour.\n5. Faites une sauvegarde régulière des données.\n\nJe ne peux analyser que les informations saisies ici.`;
+ return `Je peux vous aider à analyser les ventes, les dépenses, les clients et les stocks.\n\nEssayez par exemple : « Fais le bilan de mon entreprise » ou « Quels produits sont en rupture ? »`;
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sauvegarde-mali-business-x1.json";a.click();URL.revokeObjectURL(url)
+}
+render();
+</script>
+</body>
+</html>
